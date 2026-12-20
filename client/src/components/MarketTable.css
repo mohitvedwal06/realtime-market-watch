@@ -1,9 +1,9 @@
 .table-scroll {
-  --symbol-width: 106px;
-  --company-width: 157px;
+  --symbol-width: 115px;
+  --company-width: 148px;
   --ltp-width: 93px;
 
-  max-height: calc(100dvh - 169px);
+  max-height: calc(100dvh - 175px);
   overflow: auto;
   overscroll-behavior-x: contain;
   border-radius: 0 0 12px 12px;
@@ -41,7 +41,7 @@ table {
   table-layout: fixed;
   border-collapse: separate;
   border-spacing: 0;
-  font-size: 14px;
+  font-size: 13px;
   font-variant-numeric: tabular-nums;
   text-align: left;
 }
@@ -60,10 +60,11 @@ table {
 
 th,
 td {
-  padding: 4px 12px;
+  padding: 4px 4px 4px 12px;
   border-right: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
   background: var(--card);
+  white-space: nowrap;
 }
 
 tbody tr {
@@ -80,9 +81,12 @@ thead > tr > * {
   top: 0;
   background: var(--table-header);
   color: var(--table-header-text);
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 500;
-  white-space: nowrap;
+}
+
+.company {
+  white-space: normal;
 }
 
 tr > :nth-child(-n + 3) {
@@ -114,8 +118,9 @@ thead > tr > :nth-child(-n + 3) {
 .symbol,
 .ltp {
   color: var(--text);
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 700;
+  letter-spacing: -0.02em;
 }
 
 .change {
@@ -148,6 +153,7 @@ thead > tr > :nth-child(-n + 3) {
   align-items: center;
   justify-content: space-between;
   width: 100%;
+  padding-right: 8px;
   height: 40px;
 }
 
@@ -171,17 +177,30 @@ thead > tr > :nth-child(-n + 3) {
 
 @media (max-width: 639px) {
   .table-scroll {
-    --symbol-width: 84px;
-    --company-width: 104px;
+    --symbol-width: 94px;
+    --company-width: 94px;
     --ltp-width: 84px;
 
-    max-height: calc(100dvh - 162px);
+    max-height: calc(100dvh - 164px);
   }
 
-  table,
+  th,
+  td {
+    padding-left: 8px;
+  }
+
+  tr > :nth-child(1) {
+    padding-left: 10px;
+  }
+
   .symbol,
   .ltp {
     font-size: 13px;
+    letter-spacing: -0.04em;
+  }
+
+  .sort {
+    padding-right: 2px;
   }
 
   .company span {
