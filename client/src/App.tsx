@@ -30,11 +30,7 @@ export default function App() {
       setStocks(loaded);
       // a saved stock may be gone if the server now runs with fewer
       const known = loaded.map((s) => s.symbol);
-      setSelected((current) =>
-        current.every((s) => known.includes(s))
-          ? current
-          : current.filter((s) => known.includes(s)),
-      );
+      setSelected((current) => current.filter((s) => known.includes(s)));
     });
   }, [status]);
 
