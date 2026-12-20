@@ -1,3 +1,68 @@
+import { useEffect, useState } from 'react';
+import { Header } from './components/Header';
+import { MarketTable } from './components/MarketTable';
+import { StockSelect } from './components/StockSelect';
+import { updateSelection, useStatus } from './socket';
+import type { StockName } from './types';
+import './App.css';
+
+const STORAGE_KEY = 'selectedStocks';
+const defaultStocks = [
+  'RELIANCE',
+  'TCS',
+  'HDFCBANK',
+  'INFY',
+  'ICICIBANK',
+  'SBIN',
+  'BHARTIARTL',
+  'ITC',
+  'KOTAKBANK',
+];
+
 export default function App() {
-  return <h1>Market Watch</h1>;
+  const [stocks, setStocks] = useState<StockName[]>([]);
+  const [selected, setSelected] = useState(readSavedStocks);
+  const status = useStatus();
+
+  useEffect(() => {
+    if (status !== 'live') return;
+    loadStocks().then((loaded) => {
+      setStocks(loaded);
+      // a saved stock may be gone if the server now runs with fewer
+      const known = loaded.map((s) => s.symbol);
+      setSelected((current) =>
+        current.every((s) => known.includes(s))
+          ? current
+          : current.filter((s) => known.includes(s)),
+      );
+    });
+  }, [status]);
+
+  useEffect(() => {
+    updateSelection(selected);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(selected));
+  }, [selected]);
+
+  return (
+    <main className="card">
+      <Header />
+      <StockSelect stocks={stocks} selected={selected} onChange={setSelected} />
+      <MarketTable stocks={stocks} symbols={selected} />
+    </main>
+  );
+}
+
+async function loadStocks(): Promise<StockName[]> {
+  const response = await fetch('/api/stocks');
+  return response.json();
+}
+
+function readSavedStocks(): string[] {
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '');
+    if (Array.isArray(saved)) return saved;
+  } catch {
+    // nothing saved yet, or not valid JSON
+  }
+  return defaultStocks;
 }
