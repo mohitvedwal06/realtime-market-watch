@@ -1,0 +1,193 @@
+.table-scroll {
+  --symbol-width: 106px;
+  --company-width: 157px;
+  --ltp-width: 93px;
+
+  max-height: calc(100dvh - 169px);
+  overflow: auto;
+  overscroll-behavior-x: contain;
+  border-radius: 0 0 12px 12px;
+}
+
+.table-scroll::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.table-scroll::-webkit-scrollbar-track {
+  margin: 0 20px;
+  border-radius: 4px;
+  background: var(--scrollbar-track);
+}
+
+.table-scroll::-webkit-scrollbar-thumb {
+  border-radius: 4px;
+  background: var(--scrollbar);
+}
+
+/* chrome ignores the rules above when scrollbar-color is set */
+@supports not selector(::-webkit-scrollbar) {
+  .table-scroll {
+    scrollbar-color: var(--scrollbar) var(--scrollbar-track);
+    scrollbar-width: thin;
+  }
+}
+
+table {
+  width: 100%;
+  min-width: calc(
+    var(--symbol-width) + var(--company-width) + var(--ltp-width) + 1015px
+  );
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  text-align: left;
+}
+
+.col-symbol {
+  width: var(--symbol-width);
+}
+
+.col-company {
+  width: var(--company-width);
+}
+
+.col-ltp {
+  width: var(--ltp-width);
+}
+
+th,
+td {
+  padding: 4px 12px;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: var(--card);
+}
+
+tbody tr {
+  height: 46px;
+}
+
+thead tr {
+  height: 47px;
+}
+
+thead > tr > * {
+  position: sticky;
+  z-index: 2;
+  top: 0;
+  background: var(--table-header);
+  color: var(--table-header-text);
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+tr > :nth-child(-n + 3) {
+  position: sticky;
+  z-index: 1;
+  left: 0;
+}
+
+tr > :nth-child(1) {
+  padding-left: 20px;
+}
+
+tr > :nth-child(2) {
+  left: var(--symbol-width);
+}
+
+tr > :nth-child(3) {
+  left: calc(var(--symbol-width) + var(--company-width));
+}
+
+thead > tr > :nth-child(-n + 3) {
+  z-index: 3;
+}
+
+.scrolled tr > :nth-child(3) {
+  box-shadow: 6px 0 8px -4px rgb(28 36 63 / 16%);
+}
+
+.symbol,
+.ltp {
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.change {
+  font-weight: 600;
+}
+
+.change::before {
+  margin-right: 5px;
+  font-size: 10px;
+}
+
+.change.up {
+  color: var(--green);
+}
+
+.change.up::before {
+  content: '▲';
+}
+
+.change.down {
+  color: var(--red);
+}
+
+.change.down::before {
+  content: '▼';
+}
+
+.sort {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: 40px;
+}
+
+.sort path {
+  fill: #b4b9d0;
+}
+
+.sort.asc .arrow-up,
+.sort.desc .arrow-down {
+  fill: var(--logo);
+}
+
+.empty {
+  position: sticky;
+  left: 0;
+  margin: 0;
+  padding: 40px 20px;
+  text-align: center;
+  font-size: 14px;
+}
+
+@media (max-width: 639px) {
+  .table-scroll {
+    --symbol-width: 84px;
+    --company-width: 104px;
+    --ltp-width: 84px;
+
+    max-height: calc(100dvh - 162px);
+  }
+
+  table,
+  .symbol,
+  .ltp {
+    font-size: 13px;
+  }
+
+  .company span {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+}
