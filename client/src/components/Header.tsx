@@ -50,11 +50,11 @@ function Clock() {
 function Logo() {
   return (
     <svg className="logo" viewBox="0 0 33 33" aria-hidden="true">
-      <rect x="1" y="23" width="6" height="9" rx="1" />
-      <rect x="9" y="19" width="6" height="13" rx="1" />
-      <rect x="17" y="15" width="6" height="17" rx="1" />
-      <rect x="25" y="11" width="6" height="21" rx="1" />
-      <path d="M2 17 11 10l5 3L28 3M22 2.5h6.5V9" />
+      <rect x="1" y="25" width="6" height="7" rx="1" />
+      <rect x="9" y="22" width="6" height="10" rx="1" />
+      <rect x="17" y="19" width="6" height="13" rx="1" />
+      <rect x="25" y="14" width="6" height="18" rx="1" />
+      <path d="m2 17 9-8 5 4L28 3M22 2.5h6.5V9" />
     </svg>
   );
 }
