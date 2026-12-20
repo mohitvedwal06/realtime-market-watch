@@ -90,6 +90,22 @@
   font-size: 14px;
 }
 
+.select-all {
+  width: 100%;
+  height: 40px;
+  margin-top: 6px;
+  padding: 0 10px;
+  border-radius: 8px;
+  color: #4256d8;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: left;
+}
+
+.select-all:hover {
+  background: var(--chip);
+}
+
 .select-panel ul {
   max-height: 280px;
   margin: 6px 0 0;

@@ -1,4 +1,10 @@
-import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
+import {
+  useEffect,
+  useRef,
+  useState,
+  type KeyboardEvent,
+  type MouseEvent,
+} from 'react';
 import type { StockName } from '../types';
 import './StockSelect.css';
 
@@ -41,6 +47,15 @@ export function StockSelect({ stocks, selected, onChange }: Props) {
     } else if (selected.length < MAX_SELECTED) {
       onChange([...selected, symbol]);
     }
+  }
+
+  function selectAll(symbols: string[]) {
+    const added = symbols.filter((s) => !selected.includes(s));
+    onChange([...selected, ...added].slice(0, MAX_SELECTED));
+  }
+
+  function clearAll(symbols: string[]) {
+    onChange(selected.filter((s) => !symbols.includes(s)));
   }
 
   function close() {
@@ -106,6 +121,8 @@ export function StockSelect({ stocks, selected, onChange }: Props) {
             stocks={stocks}
             selected={selected}
             onToggle={toggle}
+            onSelectAll={selectAll}
+            onClearAll={clearAll}
             onClose={close}
           />
         )}
@@ -118,10 +135,14 @@ type PanelProps = {
   stocks: StockName[];
   selected: string[];
   onToggle: (symbol: string) => void;
+  onSelectAll: (symbols: string[]) => void;
+  onClearAll: (symbols: string[]) => void;
   onClose: () => void;
 };
 
-function OptionsPanel({ stocks, selected, onToggle, onClose }: PanelProps) {
+function OptionsPanel(props: PanelProps) {
+  const { stocks, selected, onToggle, onSelectAll, onClearAll, onClose } =
+    props;
   const [search, setSearch] = useState('');
   const [activeIndex, setActiveIndex] = useState(0);
   const listRef = useRef<HTMLUListElement>(null);
@@ -133,6 +154,8 @@ function OptionsPanel({ stocks, selected, onToggle, onClose }: PanelProps) {
       s.name.toLowerCase().includes(text),
   );
   const active = matches[activeIndex];
+  const matchingSymbols = matches.map((s) => s.symbol);
+  const isAllSelected = matchingSymbols.every((s) => selected.includes(s));
 
   useEffect(() => {
     listRef.current?.children[activeIndex]?.scrollIntoView({
@@ -141,9 +164,7 @@ function OptionsPanel({ stocks, selected, onToggle, onClose }: PanelProps) {
   }, [activeIndex]);
 
   function onKeyDown(e: KeyboardEvent) {
-    if (e.key === 'Escape') {
-      onClose();
-    } else if (e.key === 'ArrowDown') {
+    if (e.key === 'ArrowDown') {
       e.preventDefault();
       setActiveIndex(Math.min(activeIndex + 1, matches.length - 1));
     } else if (e.key === 'ArrowUp') {
@@ -157,9 +178,13 @@ function OptionsPanel({ stocks, selected, onToggle, onClose }: PanelProps) {
   }
 
   return (
-    <div className="select-panel" onKeyDown={onKeyDown}>
+    <div
+      className="select-panel"
+      onKeyDown={(e) => e.key === 'Escape' && onClose()}
+    >
       <input
         autoFocus
+        onKeyDown={onKeyDown}
         placeholder="Search symbol or company"
         aria-label="Search stocks"
         aria-controls="stock-options"
@@ -170,8 +195,22 @@ function OptionsPanel({ stocks, selected, onToggle, onClose }: PanelProps) {
           setActiveIndex(0);
         }}
       />
+      {matches.length > 0 && (
+        <button
+          className="select-all"
+          onMouseDown={keepSearchFocused}
+          onClick={() =>
+            isAllSelected
+              ? onClearAll(matchingSymbols)
+              : onSelectAll(matchingSymbols)
+          }
+        >
+          {isAllSelected ? 'Clear all' : 'Select all'} ({matches.length})
+        </button>
+      )}
       <ul
         id="stock-options"
+        onMouseDown={keepSearchFocused}
         ref={listRef}
         role="listbox"
         aria-multiselectable="true"
@@ -196,6 +235,11 @@ function OptionsPanel({ stocks, selected, onToggle, onClose }: PanelProps) {
       {matches.length === 0 && <p className="no-match">No stocks found</p>}
     </div>
   );
+}
+
+// so the arrow keys and Esc still work after a click in the panel
+function keepSearchFocused(e: MouseEvent) {
+  e.preventDefault();
 }
 
 // a rough guess from the text length is close enough here
