@@ -168,6 +168,11 @@
     width: 100%;
   }
 
+  .chip button {
+    margin: -16px -16px -16px -14px;
+    padding: 16px;
+  }
+
   /* iOS zooms into inputs with smaller text */
   .select-panel input {
     font-size: 16px;
