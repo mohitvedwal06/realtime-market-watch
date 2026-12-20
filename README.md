@@ -61,6 +61,7 @@ To see this, open http://localhost:5173/?debug. Each cell gets an orange outline
 - **Applying updates once per animation frame.** Updates for the same stock are merged until the next frame. Hidden tabs get no frames, so they don't pile up work either.
 - **Re-sorting once a second.** When sorted by LTP or change %, re-sorting on every tick made rows hard to follow.
 - **No table library.** It's a plain `<table>` with `position: sticky` on the first three columns and the header.
+- **Tailwind for styling.** The design's colors are in one `@theme` block in `index.css`, and the sizes sit next to the markup. Only the scrollbar still needs plain CSS.
 
 ## Load test
 
