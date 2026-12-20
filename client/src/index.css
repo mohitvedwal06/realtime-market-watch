@@ -1,0 +1,71 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: Inter, system-ui, sans-serif;
+
+  --color-page: #f7f7fe;
+  --color-header: #1c243f;
+  --color-header-title: #f8f9fa;
+  --color-header-date: #d9dce8;
+  --color-divider: #96a0be;
+  --color-live: #01c276;
+  --color-brand: #6175fa;
+  --color-brand-dark: #4256d8;
+  --color-ink: #10163a;
+  --color-body: #1a1f3d;
+  --color-muted: #6b7394;
+  --color-table-header: #f0f1f8;
+  --color-table-header-text: #3a4470;
+  --color-line: #eceef6;
+  --color-select-border: #e5e9f7;
+  --color-chip: #f1f2fb;
+  --color-sort-arrow: #b4b9d0;
+  --color-up: #0a9f5c;
+  --color-down: #f0353d;
+  --color-scrollbar: #a4a6b4;
+  --color-scrollbar-track: #ececf4;
+
+  --shadow-card: 0 2px 10px rgb(28 36 63 / 12%);
+  --shadow-panel: 0 10px 30px rgb(28 36 63 / 18%);
+  --shadow-sticky: 6px 0 8px -4px rgb(28 36 63 / 16%);
+}
+
+@layer base {
+  body {
+    line-height: normal;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 1px;
+  }
+}
+
+/* tailwind has no classes for styling scrollbars like this */
+.table-scroll::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.table-scroll::-webkit-scrollbar-track {
+  margin: 0 20px;
+  border-radius: 4px;
+  background: var(--color-scrollbar-track);
+}
+
+.table-scroll::-webkit-scrollbar-thumb {
+  border-radius: 4px;
+  background: var(--color-scrollbar);
+}
+
+/* chrome ignores the rules above when scrollbar-color is set */
+@supports not selector(::-webkit-scrollbar) {
+  .table-scroll {
+    scrollbar-color: var(--color-scrollbar) var(--color-scrollbar-track);
+    scrollbar-width: thin;
+  }
+}

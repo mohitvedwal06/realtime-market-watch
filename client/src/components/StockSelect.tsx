@@ -6,10 +6,14 @@ import {
   type MouseEvent,
 } from 'react';
 import type { StockName } from '../types';
-import './StockSelect.css';
 
 // same limit as the server
 const MAX_SELECTED = 100;
+
+const chip =
+  'flex items-center gap-2 rounded-lg bg-chip px-2.5 py-[5px] text-[13px] leading-[18px]';
+const icon =
+  'fill-none stroke-table-header-text stroke-[1.5] [stroke-linecap:round] [stroke-linejoin:round]';
 
 type Props = {
   stocks: StockName[];
@@ -75,14 +79,17 @@ export function StockSelect({ stocks, selected, onChange }: Props) {
   const hiddenCount = selected.length - chips.length;
 
   return (
-    <div className="stock-select">
-      <span id="select-label" className="select-label">
+    <div className="flex flex-col gap-2 p-3 sm:h-[76px] sm:flex-row sm:items-center sm:gap-0 sm:py-0 sm:pr-0 sm:pl-5">
+      <span
+        id="select-label"
+        className="w-[117px] text-[14px] font-semibold text-ink"
+      >
         Select Stocks
       </span>
-      <div className="select-root" ref={rootRef}>
+      <div className="relative sm:w-[427px]" ref={rootRef}>
         <div
           ref={boxRef}
-          className="select-box"
+          className="flex h-[41px] cursor-pointer items-center gap-1.5 rounded-lg border border-select-border pr-3.5 pl-2"
           role="combobox"
           tabIndex={0}
           aria-labelledby="select-label"
@@ -93,26 +100,34 @@ export function StockSelect({ stocks, selected, onChange }: Props) {
           onKeyDown={onBoxKeyDown}
         >
           {chips.map((symbol) => (
-            <span key={symbol} className="chip">
+            <span key={symbol} className={chip}>
               {symbol}
               <button
+                className="-m-4 -ml-3.5 p-4 sm:-mx-2.5 sm:-my-1.5 sm:-ml-2 sm:p-2.5"
                 aria-label={`Remove ${symbol}`}
                 onClick={(e) => {
                   e.stopPropagation();
                   toggle(symbol);
                 }}
               >
-                <svg viewBox="0 0 10 10" width="8" height="8">
+                <svg className={icon} viewBox="0 0 10 10" width="8" height="8">
                   <path d="m1 1 8 8M9 1 1 9" />
                 </svg>
               </button>
             </span>
           ))}
-          {hiddenCount > 0 && <span className="chip">+{hiddenCount}</span>}
+          {hiddenCount > 0 && <span className={chip}>+{hiddenCount}</span>}
           {selected.length === 0 && (
-            <span className="placeholder">Choose stocks to watch</span>
+            <span className="pl-1.5 text-[13px] text-table-header-text">
+              Choose stocks to watch
+            </span>
           )}
-          <svg className="chevron" viewBox="0 0 12 8" width="10" height="7">
+          <svg
+            className={`ml-auto shrink-0 ${icon}`}
+            viewBox="0 0 12 8"
+            width="10"
+            height="7"
+          >
             <path d="m1 1.5 5 5 5-5" />
           </svg>
         </div>
@@ -179,10 +194,11 @@ function OptionsPanel(props: PanelProps) {
 
   return (
     <div
-      className="select-panel"
+      className="absolute top-[calc(100%+6px)] z-10 w-full rounded-[10px] border border-select-border bg-white p-2 shadow-panel"
       onKeyDown={(e) => e.key === 'Escape' && onClose()}
     >
       <input
+        className="h-10 w-full rounded-lg border border-select-border bg-white px-3 text-[16px] text-ink placeholder:text-muted sm:text-[14px]"
         autoFocus
         onKeyDown={onKeyDown}
         placeholder="Search symbol or company"
@@ -197,7 +213,7 @@ function OptionsPanel(props: PanelProps) {
       />
       {matches.length > 0 && (
         <button
-          className="select-all"
+          className="mt-1.5 h-10 w-full rounded-lg px-2.5 text-left text-[13px] font-semibold text-brand-dark hover:bg-chip"
           onMouseDown={keepSearchFocused}
           onClick={() =>
             isAllSelected
@@ -210,6 +226,7 @@ function OptionsPanel(props: PanelProps) {
       )}
       <ul
         id="stock-options"
+        className="mt-1.5 max-h-[280px] overflow-y-auto"
         onMouseDown={keepSearchFocused}
         ref={listRef}
         role="listbox"
@@ -222,18 +239,28 @@ function OptionsPanel(props: PanelProps) {
             id={`option-${s.symbol}`}
             role="option"
             aria-selected={selected.includes(s.symbol)}
-            className={index === activeIndex ? 'active' : ''}
+            className={`group flex min-h-10 cursor-pointer items-center gap-2.5 rounded-lg px-2.5 text-[13px] ${index === activeIndex ? 'bg-chip' : ''}`}
             onClick={() => onToggle(s.symbol)}
             onPointerMove={() => setActiveIndex(index)}
           >
-            <span className="checkbox" />
-            <strong>{s.symbol}</strong>
-            <span className="option-name">{s.name}</span>
+            <Checkbox />
+            <strong className="text-ink">{s.symbol}</strong>
+            <span className="truncate text-muted">{s.name}</span>
           </li>
         ))}
       </ul>
-      {matches.length === 0 && <p className="no-match">No stocks found</p>}
+      {matches.length === 0 && (
+        <p className="mx-2.5 my-3.5 text-[13px] text-muted">No stocks found</p>
+      )}
     </div>
+  );
+}
+
+function Checkbox() {
+  return (
+    <span className="grid size-4 shrink-0 place-items-center rounded border-[1.5px] border-divider group-aria-selected:border-brand group-aria-selected:bg-brand">
+      <span className="-mt-0.5 hidden h-2.5 w-1.5 rotate-45 border-r-2 border-b-2 border-white group-aria-selected:block" />
+    </span>
   );
 }
 

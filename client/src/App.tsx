@@ -4,7 +4,6 @@ import { MarketTable } from './components/MarketTable';
 import { StockSelect } from './components/StockSelect';
 import { updateSelection, useStatus } from './socket';
 import type { StockName } from './types';
-import './App.css';
 
 const STORAGE_KEY = 'selectedStocks';
 const defaultStocks = [
@@ -40,7 +39,7 @@ export default function App() {
   }, [selected]);
 
   return (
-    <main className="card">
+    <main className="mx-auto my-2 w-[calc(100%-16px)] max-w-[1600px] rounded-xl bg-white pb-1.5 shadow-card sm:my-[17px] sm:w-[calc(100%-26px)]">
       <Header />
       <StockSelect stocks={stocks} selected={selected} onChange={setSelected} />
       <MarketTable stocks={stocks} symbols={selected} />

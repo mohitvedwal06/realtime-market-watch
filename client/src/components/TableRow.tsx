@@ -1,16 +1,24 @@
 import { memo } from 'react';
-import { ChangeCell, LtpCell, PriceCell, TextCell, VolumeCell } from './cells';
+import {
+  ChangeCell,
+  CompanyCell,
+  LtpCell,
+  PriceCell,
+  SymbolCell,
+  VolumeCell,
+} from './cells';
+import { cell } from './columns';
 
 type Props = { symbol: string; name: string };
 
 export const TableRow = memo(function TableRow({ symbol, name }: Props) {
   return (
-    <tr>
-      <TextCell className="symbol" text={symbol} />
-      <TextCell className="company" text={name} />
+    <tr className="h-[46px]">
+      <SymbolCell symbol={symbol} />
+      <CompanyCell name={name} />
       <LtpCell symbol={symbol} />
       <ChangeCell symbol={symbol} />
-      <td />
+      <td className={cell} />
       <PriceCell symbol={symbol} field="dayHigh" />
       <PriceCell symbol={symbol} field="dayLow" />
       <VolumeCell symbol={symbol} />

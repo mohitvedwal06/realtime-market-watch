@@ -2,6 +2,17 @@ import { memo, useEffect, useRef, type RefObject } from 'react';
 import { formatPercent, formatPrice, formatVolume } from '../format';
 import type { Stock } from '../types';
 import { usePrice } from '../usePrice';
+import {
+  cell,
+  companyColumn,
+  ltpColumn,
+  plainColumn,
+  symbolColumn,
+} from './columns';
+
+const boldText =
+  'text-[13px] font-bold tracking-[-0.04em] text-ink sm:text-[14px] sm:tracking-[-0.02em]';
+const plainCell = `${cell} ${plainColumn}`;
 
 const isDebug = new URLSearchParams(location.search).has('debug');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -17,15 +28,30 @@ function useDebugOutline(ref: RefObject<HTMLElement | null>) {
   });
 }
 
-type TextCellProps = { text: string; className: string };
-
-export const TextCell = memo(function TextCell(props: TextCellProps) {
+export const SymbolCell = memo(function SymbolCell(props: { symbol: string }) {
   const ref = useRef<HTMLTableCellElement>(null);
   useDebugOutline(ref);
 
   return (
-    <td ref={ref} className={props.className}>
-      <span>{props.text}</span>
+    <td
+      ref={ref}
+      className={`${cell} ${symbolColumn} ${boldText} z-1 bg-white`}
+    >
+      {props.symbol}
+    </td>
+  );
+});
+
+export const CompanyCell = memo(function CompanyCell(props: { name: string }) {
+  const ref = useRef<HTMLTableCellElement>(null);
+  useDebugOutline(ref);
+
+  return (
+    <td
+      ref={ref}
+      className={`${cell} ${companyColumn} z-1 bg-white whitespace-normal`}
+    >
+      <span className="line-clamp-2 sm:line-clamp-none">{props.name}</span>
     </td>
   );
 });
@@ -47,7 +73,7 @@ export const LtpCell = memo(function LtpCell({ symbol }: { symbol: string }) {
   }, [price]);
 
   return (
-    <td ref={ref} className="ltp">
+    <td ref={ref} className={`${cell} ${ltpColumn} ${boldText} z-1 bg-white`}>
       {price === undefined ? '—' : formatPrice(price)}
     </td>
   );
@@ -60,7 +86,11 @@ export const PriceCell = memo(function PriceCell(props: PriceCellProps) {
   const ref = useRef<HTMLTableCellElement>(null);
   useDebugOutline(ref);
 
-  return <td ref={ref}>{price === undefined ? '—' : formatPrice(price)}</td>;
+  return (
+    <td ref={ref} className={plainCell}>
+      {price === undefined ? '—' : formatPrice(price)}
+    </td>
+  );
 });
 
 export const ChangeCell = memo(function ChangeCell(props: { symbol: string }) {
@@ -68,11 +98,22 @@ export const ChangeCell = memo(function ChangeCell(props: { symbol: string }) {
   const ref = useRef<HTMLTableCellElement>(null);
   useDebugOutline(ref);
 
-  if (percent === undefined) return <td ref={ref}>—</td>;
+  if (percent === undefined) {
+    return (
+      <td ref={ref} className={plainCell}>
+        —
+      </td>
+    );
+  }
 
-  const direction = percent > 0 ? 'up' : percent < 0 ? 'down' : '';
+  let color = '';
+  if (percent > 0) color = "text-up before:content-['▲']";
+  if (percent < 0) color = "text-down before:content-['▼']";
   return (
-    <td ref={ref} className={`change ${direction}`}>
+    <td
+      ref={ref}
+      className={`${plainCell} font-semibold before:mr-[5px] before:text-[10px] ${color}`}
+    >
       {formatPercent(percent)}
     </td>
   );
@@ -83,5 +124,9 @@ export const VolumeCell = memo(function VolumeCell(props: { symbol: string }) {
   const ref = useRef<HTMLTableCellElement>(null);
   useDebugOutline(ref);
 
-  return <td ref={ref}>{volume === undefined ? '—' : formatVolume(volume)}</td>;
+  return (
+    <td ref={ref} className={plainCell}>
+      {volume === undefined ? '—' : formatVolume(volume)}
+    </td>
+  );
 });
