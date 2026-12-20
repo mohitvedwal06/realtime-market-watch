@@ -1,0 +1,29 @@
+clients            50
+got updates        50
+duration           30s
+messages/sec       98
+average delay      2.9 ms
+max delay          9 ms
+errors             0
+disconnects        0
+wrong stocks       0
+
+clients            200
+got updates        200
+duration           30s
+messages/sec       399
+average delay      5.3 ms
+max delay          12 ms
+errors             0
+disconnects        0
+wrong stocks       0
+
+clients            500
+got updates        500
+duration           30s
+messages/sec       998
+average delay      7.4 ms
+max delay          19 ms
+errors             0
+disconnects        0
+wrong stocks       0
